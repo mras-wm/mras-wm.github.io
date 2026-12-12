@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>MRAS-WM project page</title>
+<meta name="description" content="MRAS-WM: test-time adaptation of frozen world models for predictive action selection.">
+<link rel="artifact-thumbnail" href="static/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Castoro&display=swap">
+<style>
+/* VOICE  academic project page in the NeRFies tradition: quiet, centred, white, the paper's own figures carry it
+   IDEA   the printed paper laid out as a web column: title block, buttons, figures with numbered italic captions
+   PICTURE the overview figure as teaser, then the supplementary video, then the robot comparisons
+   COLOUR white ground, near-black ink, dark pill buttons #363636, one orange #ef6c12 for MRAS-WM values; night #121417
+   TYPE   Noto Sans throughout (NeRFies style), Castoro only for the large title
+   LAYOUT one centred 960px column; full-width teaser figure; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#363636,#e6e8eb);--strong:light-dark(#111,#fff);--soft:light-dark(#6b6b6b,#a9afb7);--btn:light-dark(#003365,#9db8e0);--btnink:light-dark(#fff,#121417);--panel:light-dark(#f5f5f5,#1c1f24);--rule:light-dark(#e3e3e3,#2c3038);--or:#ef6c12;--gr:light-dark(#a3a8ae,#6f767e);--bl:light-dark(#3273dc,#7fa7ff);--navy:light-dark(#003365,#9db8e0);--red:#cc0000}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--navy);text-decoration:none}a:hover{text-decoration:underline}
+img,video{max-width:100%;display:block}
+.col{max-width:960px;margin:0 auto;padding:0 max(16px,3vw)}
+.col.wide{max-width:1280px}
+section{padding:34px 0}
+h1{font-family:Castoro,Georgia,serif;font-weight:400;font-size:clamp(30px,4.6vw,48px);line-height:1.12;color:var(--navy);text-align:center;margin:0 auto;max-width:22ch;text-wrap:balance}
+h1 .abbr{display:block;font-size:1.18em;margin-bottom:6px}
+h2{font-size:clamp(24px,3vw,30px);font-weight:600;color:var(--navy);text-align:center;margin:0 0 22px;letter-spacing:-.01em}
+h2::after{content:"";display:block;width:56px;height:3px;background:var(--red);margin:10px auto 0;border-radius:2px}
+h3{font-size:20px;font-weight:600;color:var(--navy);margin:26px 0 8px}
+p{margin:0 0 14px}
+.just{text-align:justify;hyphens:auto}
+.hero{padding:56px 0 18px;text-align:center;border-top:8px solid var(--navy);box-shadow:inset 0 3px 0 var(--red)}
+.authors{font-size:20px;margin:18px 0 2px;color:var(--strong)}
+.venue{color:var(--soft);font-size:16px}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0 14px}
+.button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:500;font-size:16px;border:0}
+.button svg{width:18px;height:18px;fill:currentColor}
+.button:hover{text-decoration:none;filter:brightness(1.15)}
+.button[aria-disabled=true]{opacity:.45;cursor:default}
+.button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.anchors{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--rule);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--ink)}
+figure{margin:0}
+figcaption{font-style:italic;color:var(--soft);font-size:15px;margin-top:10px;text-align:justify}
+figcaption b{font-style:normal;color:var(--ink);font-weight:600}
+.fig img{width:100%;border-radius:4px;background:#fff}
+.vid{aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}
+.vid video{width:100%;height:100%}
+.grey{background:var(--panel)}
+.task{margin-top:26px}
+.task:first-of-type{margin-top:6px}
+.task p{margin-bottom:10px}
+.label{display:flex;justify-content:space-around;font-weight:600;font-size:15px;margin-bottom:6px}
+.label span:last-child{color:var(--or)}
+.note{font-size:14.5px;color:var(--soft);font-style:italic;text-align:center;margin-top:18px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:20px}
+.cols h4{margin:0 0 6px;font-size:16.5px;color:var(--navy);border-left:4px solid var(--red);padding-left:8px}
+.cols p{font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14.5px}
+.bar .t{height:20px;background:var(--panel);border-radius:3px;position:relative;overflow:hidden}
+.bar .t i{position:absolute;inset:0 auto 0 0;border-radius:3px}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar.ours{font-weight:600;color:var(--strong)}
+.key{display:flex;flex-wrap:wrap;gap:12px;color:var(--soft);font-size:13.5px;margin-top:10px}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;background:var(--c)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:4px 0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:2px solid var(--navy);font-weight:600;color:var(--navy)}
+td.m{color:var(--or);font-weight:700}
+tr.all td{font-weight:600;border-top:2px solid var(--ink)}
+ul.lim{padding-left:20px;margin:0}ul.lim li{margin-bottom:8px}
+pre{background:var(--panel);border-radius:6px;padding:18px;font-size:14px;overflow-x:auto;margin:0;color:var(--strong)}
+.copy{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 14px "Noto Sans";cursor:pointer;float:right;margin:-4px 0 8px}
+footer{padding:28px 0 40px;font-size:14px;color:var(--soft);text-align:center}
+
+.carousel{position:relative;max-width:1000px;margin-left:auto;margin-right:auto;display:flex;align-items:center;gap:8px;margin-top:8px}
+.viewport{overflow:hidden;flex:1}
+.track{display:flex;gap:16px;transition:transform .7s ease}
+.track.jump{transition:none}
+.slide{flex:0 0 100%;cursor:zoom-in;background:var(--bg);border-radius:8px;overflow:hidden;border:1px solid var(--rule)}
+.slide video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;pointer-events:none}
+.slide .cap{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;font-size:15px}
+.slide .cap b{color:var(--navy)}
+.slide .cap span{color:var(--soft);font-size:13.5px}
+.nav{flex:0 0 auto;width:40px;height:40px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-size:15px;cursor:pointer}
+.nav:focus-visible,.slide:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--rule);cursor:pointer}
+.dots button[aria-current=true]{background:var(--red)}
+dialog#lightbox{border:0;padding:0;background:#000;max-width:min(1200px,94vw);width:94vw;border-radius:8px}
+dialog#lightbox::backdrop{background:rgba(0,0,0,.75)}
+dialog#lightbox video{width:100%;display:block}
+dialog#lightbox .lbcap{color:#fff;margin:0;padding:8px 14px;font-size:15px}
+dialog#lightbox .close{position:absolute;top:6px;right:8px;z-index:2;width:40px;height:40px;border-radius:999px;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:24px;cursor:pointer}
+@media(max-width:760px){.slide{flex-basis:100%}.slide .cap span{display:none}.nav{width:34px;height:34px}}
+.simgrid{display:grid;grid-template-columns:1.18fr 1fr;gap:28px;align-items:start;margin-top:22px}.simgrid .fig{margin:0}.simleft .fig{margin-top:24px}
+@media(max-width:760px){.simgrid{grid-template-columns:1fr}.cols,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;font-size:13px}table{font-size:13px}th,td{padding:6px 4px}figcaption{text-align:left}.just{text-align:left}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="col">
+  <h1><span class="abbr">MRAS-WM:</span>Test-Time Adaptation of Frozen World Models for Predictive Action Selection</h1>
+  <div class="authors">Taiyo Shimada &nbsp;&nbsp; Takahiro Nozaki</div>
+  <div class="venue">Keio University</div>
+  <div class="buttons">
+    <span class="button" aria-disabled="true" title="arXiv link coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5z"/></svg>arXiv</span>
+  </div>
+</div></header>
+<section id="video"><div class="col">
+  <h2>Video</h2>
+  <div class="vid"><video controls preload="metadata" poster="static/poster.jpg" playsinline><source src="static/video.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
+</div></section>
+<section style="padding-top:10px"><div class="col wide">
+  <figure class="fig">
+    <img src="static/fig1.png" alt="Concept of MRAS-WM: model mismatch and physics shifts flip the ranking by the frozen world model; a correction identified from the executed chunk corrects all candidates." >
+    <figcaption><b>Fig. 1.</b> Concept of MRAS-WM. (Left) Two sources of prediction error: model mismatch even under the training physics, and physics shifts. Under either, the ranking by the frozen world model differs from the true ranking. A correction identified from the executed chunk corrects all candidates without retraining. Illustration; the goal pose is drawn once per candidate.</figcaption>
+  </figure>
+</div></section>
+<section class="grey"><div class="col">
+  <h2>Abstract</h2>
+  <p class="just">World models (WMs) predict the effects of actions. In predictive action selection, as in generative predictive control (GPC), a WM ranks a frozen policy&rsquo;s action candidates by predicted outcomes, and the best is executed. Predictions err under a physics shift (changed friction or mass distribution) and through model mismatch even under the training physics. Both differ across candidates, so the ranking flips. We propose MRAS-WM, a test-time adaptation correcting WM predictions from executed action chunks alone, without retraining, exploration, or calibration. As in model reference adaptive systems (MRAS), the real system is the reference and the frozen WM with a linear corrector the adjustable model. Its parameters are shared across candidates and its regressors depend on each candidate&rsquo;s contact geometry, so one executed candidate corrects all candidates differently. In simulated pushing, it lowered the ranking regret of GPC in all 30 conditions (by 38%) and out-ranked the same corrector calibrated offline, at nearly equal coverage. On a UR3e with payload and friction changes, maximum coverage rose from 0.70 to 0.81, and more trials reached high coverage within the same time.</p>
+</div></section>
+<section id="real"><div class="col wide">
+  <h2>Real-world experiments</h2>
+  <div class="col" style="padding:0"><p class="just">A UR3e pushes a 3D-printed T block toward a goal pose, tracked from above by a RealSense D435i camera. The diffusion policy was trained on 100 demonstrations and the world model on these plus 25 minutes of exploration, all with a 50&nbsp;g payload at the center of the block. Both networks stay frozen; MRAS-WM only updates its corrector online. Each clip shows GPC (left) and MRAS-WM (right) at 4&times; speed, with the coverage of the goal plotted below.</p></div>
+  <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Real-robot comparisons">
+    <button class="nav prev" type="button" aria-label="Previous condition">&#9664;</button>
+    <div class="viewport"><div class="track" id="track"></div></div>
+    <button class="nav next" type="button" aria-label="Next condition">&#9654;</button>
+  </div>
+  <div class="dots" id="dots"></div>
+  <p class="note">Each clip: GPC (left) and MRAS-WM (right) from the same initial pose, 4&times; speed. Clips advance when the run ends; use the arrows to browse. Click a clip to enlarge. Illustrative runs selected for visualization; statistics over all 80 paired trials are in the <a href="#realres">results</a>.</p>
+</div></section>
+<dialog id="lightbox"><button type="button" class="close" aria-label="Close">&times;</button><video controls playsinline></video><p class="lbcap"></p></dialog>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section id="method" class="grey"><div class="col">
+  <h2>MRAS-WM</h2>
+  <figure class="fig">
+    <img src="static/fig2.png" alt="Architecture of MRAS-WM as a model reference adaptive system." loading="lazy">
+    <figcaption><b>Fig. 2.</b> The real world is the reference model; the frozen world model, the regressor, and the corrector form the adjustable model (dashed), adapted by the output error of the executed candidate.</figcaption>
+  </figure>
+  <div class="cols">
+    <div><h4>Shared parameters</h4><p>The corrector is linear in a few parameters shared by all candidates, so the outcome of the one executed candidate informs every prediction.</p></div>
+    <div><h4>Contact-geometric regressors</h4><p>Each candidate's regressor summarizes its predicted rollout: the normal and tangential motion of the pusher on the object surface, their moments, and the WM-predicted displacement. The same parameters thus correct each candidate differently and change their ranking.</p></div>
+    <div><h4>Recursive least squares</h4><p>The parameters are updated from the output error of each executed chunk and never reset, at 1.5&nbsp;ms per planning cycle.</p></div>
+  </div>
+</div></section>
+<section id="results"><div class="col">
+  <h2>Simulation evaluation</h2>
+  <p class="just">Push-T with 30 held-out physics conditions: six CoM presets crossed with five pusher&ndash;object friction levels, 160 episodes each, with seeds never used during development.</p>
+  <p class="just">MRAS-WM lowered the regret of GPC from 0.612 to 0.377 (38%), in all 30 conditions, and raised the maximum and the time-averaged coverage. A correction calibrated once in the nominal physics already removes most of the error, because the frozen world model is imperfect even under its training physics; MRAS-WM reaches a lower regret without calibration, at a nearly equal coverage, and keeps adapting when the physics changes.</p>
+  <p class="just">Corrections without contact geometry do not help: a constant offset, a regressor of the predicted displacement, or generic kinematic features of the same size leave the regret at the level of GPC.</p>
+  <div class="simgrid">
+    <div class="simleft">
+      <h3 style="margin-top:4px">Ranking regret (lower is better)</h3>
+      <div class="bars" id="simbars"></div>
+      <div class="key"><span style="--c:var(--gr)">no or generic correction</span><span style="--c:var(--bl)">needs nominal calibration</span><span style="--c:var(--or)">online, no calibration</span></div>
+      <figure class="fig"><img src="static/fig4.png" alt="Regret advantage over the calibrated correction for each payload preset, by friction level." loading="lazy">
+      <figcaption><b>Fig. 4.</b> Regret advantage of MRAS-WM over the calibrated correction for each payload preset, ordered by CoM offset; one point per test condition, colored and joined by friction level. Negative values favor MRAS-WM; the advantage grows with the friction shift and the CoM offset.</figcaption></figure>
+    </div>
+    <figure class="fig"><img src="static/fig5.png" alt="Acquisition, convergence, and tracking on the test set." loading="lazy">
+      <figcaption><b>Fig. 5.</b> (a) Regret and maximum coverage over episodes. (b) Relative error of the estimate. (c) When the CoM switches every 16 episodes, the calibrated correction degrades after each switch while MRAS-WM keeps its regret low.</figcaption></figure>
+  </div>
+</div></section>
+
+
+
+<section id="realres" class="grey"><div class="col">
+  <h2>Real-robot results</h2>
+  <h3 style="margin-top:0">All 80 paired episodes</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Condition</th><th>Max cov. GPC</th><th>Max cov. MRAS-WM</th><th>&Delta;</th><th>Time-avg. GPC</th><th>Time-avg. MRAS-WM</th><th>&Delta;</th></tr></thead>
+    <tbody id="realrows"></tbody>
+  </table></div>
+  <p style="font-size:14.5px;color:var(--soft)">Means over 20 initial poses per condition, GPC and MRAS-WM from the same poses. Time-avg.: coverage averaged over the trial. * 95% CI of the paired difference excludes 0; overall +0.115 [+0.066, +0.164] in maximum and +0.114 [+0.075, +0.154] in time-averaged coverage.</p>
+  <figure class="fig" style="margin-top:22px"><img src="static/fig7.png" alt="Fraction of robot trials whose coverage has reached 0.6 and 0.8 over time, for GPC and MRAS-WM." loading="lazy">
+    <figcaption><b>Fig. 7.</b> Fraction of robot trials reaching coverage <i>c</i> over time (80 pairs). More trials reach high coverage within the same time with MRAS-WM; the gap opens after about 30&nbsp;s.</figcaption></figure>
+</div></section>
+<section id="bibtex"><div class="col">
+  <h2>BibTeX</h2>
+  <button class="copy" id="copybib" type="button">Copy</button>
+  <pre id="bib">@misc{shimada2026mraswm,
+  title  = {{MRAS-WM}: Test-Time Adaptation of Frozen World Models
+            for Predictive Action Selection},
+  author = {Shimada, Taiyo and Nozaki, Takahiro},
+  year   = {2026}
+}</pre>
+</div></section>
+
+<footer><div class="col">This website is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License.<br>Website design inspired by <a href="https://nerfies.github.io/">NeRFies</a>.</div></footer>
+
+<script>
+{
+const tasks=[["nominal","Nominal physics","The payload sits at the center of the block and the pusher is plain 3D-printed plastic, as in the training data. Even here the frozen world model mispredicts, and the online correction improves the ranking."],
+["payload","CoM offset","The 50 g payload, as heavy as the block, is moved to the end of the bar, shifting the center of mass. The world model never saw this mass distribution."],
+["rubber","Higher friction","The pusher is covered with 1.2 mm of silicone rubber (Shore A50), which raises the pusher–object friction; the diameter stays 15 mm."],
+["both","CoM offset and higher friction","Both changes together."]];
+const track=document.getElementById('track'),dots=document.getElementById('dots'),N=tasks.length,VIS=()=>matchMedia('(max-width:760px)').matches?1:2;
+const card=([k,t,d])=>`<div class="slide" tabindex="0" role="button" aria-label="Enlarge: ${t}" data-k="${k}" data-t="${t}"><video muted playsinline autoplay preload="auto" poster="static/poster_${k}.jpg"><source src="static/robot_${k}.mp4" type="video/mp4"></video><div class="cap"><b>${t}</b><span>GPC | MRAS-WM</span></div></div>`;
+track.innerHTML=tasks.map(card).join('')+tasks.slice(0,1).map(card).join('');
+dots.innerHTML=tasks.map(([k,t],i)=>`<button type="button" aria-label="Show ${t}"></button>`).join('');
+let idx=0,pend=false;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(n,anim=true){idx=n;track.classList.toggle('jump',!anim);const w=track.children[0].getBoundingClientRect().width+16;track.style.transform=`translateX(${-idx*w}px)`;[...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===idx%N));if(!anim)lead()}
+const vids=()=>[...track.querySelectorAll('video')];
+function lead(){const v=track.children[idx].querySelector('video');v.currentTime=0;v.play().catch(()=>{})}
+function next(){if(idx>=N)go(idx-N,false);requestAnimationFrame(()=>{go(idx+1);lead()})}
+track.addEventListener('transitionend',()=>{if(idx>=N)go(idx-N,false)});
+document.querySelector('.carousel .next').onclick=next;
+document.querySelector('.carousel .prev').onclick=()=>{if(idx===0){go(N,false);requestAnimationFrame(()=>{go(N-1);lead()})}else{go(idx-1);lead()}};
+[...dots.children].forEach((b,i)=>b.onclick=()=>{go(i);lead()});
+vids().forEach(v=>v.addEventListener('ended',()=>{
+  const isLead=v===track.children[idx].querySelector('video');
+  if(isLead&&!reduce){if(lb.open){pend=true}else next()}
+  else{v.currentTime=0;v.play().catch(()=>{})}
+}));
+addEventListener('resize',()=>go(idx%N,false));go(0,false);
+const lb=document.getElementById('lightbox'),lv=lb.querySelector('video');
+const openLb=el=>{lv.src=`static/robot_${el.dataset.k}.mp4`;lb.querySelector('.lbcap').textContent=el.dataset.t+' — GPC (left) vs MRAS-WM (right), 4× speed';lb.showModal();lv.play().catch(()=>{})};
+track.addEventListener('click',e=>{const el=e.target.closest('.slide');if(el)openLb(el)});
+track.addEventListener('keydown',e=>{const el=e.target.closest('.slide');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLb(el)}});
+lb.querySelector('.close').onclick=()=>lb.close();lb.addEventListener('close',()=>{lv.pause();lv.removeAttribute('src');lv.load();if(pend){pend=false;next()}});
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+const sim=[["GPC (no correction)",0.612,"gr"],["Constant offset",0.612,"gr"],["WM fine-tuning",0.550,"gr"],["Displacement regressor",0.612,"gr"],["Kinematic regressor",0.608,"gr"],["Fixed correction, 4 par.",0.484,"bl"],["Fixed correction, 27 par.",0.409,"bl"],["MRAS-WM-S, 6 par.",0.448,"or"],["MRAS-WM, 27 par.",0.377,"or"]];
+document.getElementById('simbars').innerHTML=sim.map(([n,v,c])=>`<div class="bar${n.startsWith('MRAS-WM,')?' ours':''}"><span>${n}</span><span class="t"><i style="width:${(v/0.65*100).toFixed(1)}%;background:var(--${c})"></i></span><span class="v">${v.toFixed(3)}</span></div>`).join('');
+const real=[["Nominal",0.708,0.880,"+0.172*",0.497,0.627,"+0.130*"],["CoM offset",0.721,0.820,"+0.099*",0.397,0.517,"+0.120*"],["Rubber pusher",0.666,0.754,"+0.088",0.456,0.548,"+0.092*"],["Both",0.691,0.790,"+0.099*",0.409,0.522,"+0.113*"],["All, 80 pairs",0.696,0.811,"+0.115*",0.440,0.554,"+0.114*"]];
+document.getElementById('realrows').innerHTML=real.map((r,i)=>`<tr class="${i===4?'all':''}"><td>${r[0]}</td><td>${r[1].toFixed(3)}</td><td class="m">${r[2].toFixed(3)}</td><td>${r[3]}</td><td>${r[4].toFixed(3)}</td><td class="m">${r[5].toFixed(3)}</td><td>${r[6]}</td></tr>`).join('');
+document.getElementById('copybib').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('bib').textContent);e.target.textContent='Copied'}catch(err){e.target.textContent='Select the text to copy'}setTimeout(()=>e.target.textContent='Copy',1800)});
+}
+</script>
+</body>
+</html>
